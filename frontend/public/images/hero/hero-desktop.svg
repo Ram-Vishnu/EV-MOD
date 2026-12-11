@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="hg" cx="55%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#191926" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0a0a0f" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#0a0a0f"/>
+  <rect width="1600" height="900" fill="url(#hg)"/>
+  <path d="M220 620 L620 430 L980 410 L1320 560" stroke="#7c3aed" stroke-width="3" stroke-opacity="0.5"/>
+  <circle cx="480" cy="620" r="110" stroke="#f5f5f7" stroke-opacity="0.18" stroke-width="4"/>
+  <circle cx="1140" cy="620" r="110" stroke="#f5f5f7" stroke-opacity="0.18" stroke-width="4"/>
+</svg>

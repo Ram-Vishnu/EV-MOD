@@ -1,0 +1,32 @@
+# Frontend
+node_modules/
+dist/
+build/
+coverage/
+
+# Java / Maven
+target/
+*.class
+
+# Python
+__pycache__/
+venv/
+.venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# SonarQube
+.scannerwork/
+.sonar/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log

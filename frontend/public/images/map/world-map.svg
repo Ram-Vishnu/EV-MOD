@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" fill="none">
+  <defs>
+    <radialGradient id="mapGlow" cx="55%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="560" rx="20" fill="#0d0d14"/>
+  <rect width="1200" height="560" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="560" rx="20" fill="url(#mapGlow)"/>
+
+  <!-- Continents -->
+  <g fill="#1c1c2a" stroke="#2f2f46" stroke-width="1.5" stroke-linejoin="round">
+    <!-- North America -->
+    <path d="M95 110 L175 82 L265 92 L320 135 L295 185 L255 210 L230 248 L195 275 L168 250 L148 212 L105 165 Z"/>
+    <!-- Greenland -->
+    <path d="M330 58 L392 48 L415 88 L372 115 L340 96 Z"/>
+    <!-- South America -->
+    <path d="M242 292 L292 308 L338 355 L318 428 L280 492 L252 475 L254 405 L230 345 Z"/>
+    <!-- UK & Ireland -->
+    <path d="M486 128 L504 122 L512 146 L492 156 Z"/>
+    <path d="M472 138 L482 134 L484 150 L472 152 Z"/>
+    <!-- Europe -->
+    <path d="M518 112 L582 95 L635 108 L645 148 L612 178 L565 186 L524 176 L512 146 Z"/>
+    <!-- Africa -->
+    <path d="M522 204 L592 198 L652 225 L678 278 L656 345 L622 418 L576 426 L552 355 L524 295 L502 245 Z"/>
+    <!-- Turkiye & Middle East -->
+    <path d="M626 176 L692 174 L728 205 L706 248 L662 242 L636 205 Z"/>
+    <!-- Asia (Russia / Central / East) -->
+    <path d="M645 96 L790 78 L965 94 L1055 135 L1022 195 L958 228 L898 258 L835 245 L756 218 L688 182 L645 148 Z"/>
+    <!-- India & Nepal -->
+    <path d="M760 222 L818 224 L836 254 L802 318 L776 305 L758 256 Z"/>
+    <!-- SE Asia -->
+    <path d="M852 248 L898 258 L915 312 L878 328 L854 292 Z"/>
+    <!-- Japan -->
+    <path d="M1018 168 L1038 156 L1046 196 L1024 214 Z"/>
+    <!-- Australia -->
+    <path d="M926 368 L1018 356 L1058 398 L1038 456 L955 462 L918 422 Z"/>
+  </g>
+
+  <!-- EV Network Connection Arcs -->
+  <g stroke="#8b5cf6" stroke-width="1.8" stroke-opacity="0.55" stroke-dasharray="5 5">
+    <path d="M498 142 Q540 120 578 146"/>
+    <path d="M578 146 Q622 152 658 186"/>
+    <path d="M658 186 Q725 188 790 256"/>
+    <path d="M790 256 Q805 235 812 228"/>
+  </g>
+
+  <!-- Active Hub Nodes -->
+  <g>
+    <!-- UK & Ireland -->
+    <circle cx="498" cy="142" r="14" fill="#7c3aed" fill-opacity="0.28"/>
+    <circle cx="498" cy="142" r="5" fill="#c4b5fd"/>
+    <!-- Europe -->
+    <circle cx="578" cy="146" r="16" fill="#7c3aed" fill-opacity="0.28"/>
+    <circle cx="578" cy="146" r="5" fill="#c4b5fd"/>
+    <!-- Turkiye -->
+    <circle cx="658" cy="186" r="14" fill="#7c3aed" fill-opacity="0.28"/>
+    <circle cx="658" cy="186" r="5" fill="#c4b5fd"/>
+    <!-- India -->
+    <circle cx="790" cy="256" r="18" fill="#7c3aed" fill-opacity="0.32"/>
+    <circle cx="790" cy="256" r="6" fill="#f5f5f7"/>
+    <!-- Nepal -->
+    <circle cx="812" cy="228" r="12" fill="#7c3aed" fill-opacity="0.28"/>
+    <circle cx="812" cy="228" r="4" fill="#c4b5fd"/>
+  </g>
+</svg>
