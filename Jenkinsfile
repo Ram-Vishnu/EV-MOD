@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -23,8 +24,8 @@ pipeline {
             steps {
                 sh '''
                     docker build \
-                    -t $IMAGE_NAME:$IMAGE_TAG \
-                    ./frontend
+                      -t $IMAGE_NAME:$IMAGE_TAG \
+                      ./frontend
                 '''
             }
         }
@@ -44,7 +45,7 @@ pipeline {
                         trap 'rm -rf "$DOCKER_CONFIG"' EXIT
 
                         echo "$DOCKER_TOKEN" | docker login \
-                        -u "$DOCKER_USER" --password-stdin
+                          -u "$DOCKER_USER" --password-stdin
 
                         docker push $IMAGE_NAME:$IMAGE_TAG
                     '''
@@ -58,9 +59,9 @@ pipeline {
                     docker rm -f ev-mod-frontend || true
 
                     docker run -d \
-                    --name ev-mod-frontend \
-                    -p 127.0.0.1:3000:3000 \
-                    $IMAGE_NAME:$IMAGE_TAG
+                      --name ev-mod-frontend \
+                      -p 127.0.0.1:3000:3000 \
+                      $IMAGE_NAME:$IMAGE_TAG
                 '''
             }
         }
@@ -68,10 +69,17 @@ pipeline {
         stage('Smoke Test') {
             steps {
                 sh '''
-                    curl -f --retry 10 \
-                    --retry-connrefused \
-                    --retry-delay 3 \
-                    http://localhost:3000/
+                    echo "Waiting for Next.js to start..."
+
+                    curl --fail --silent --show-error \
+                      --retry 15 \
+                      --retry-all-errors \
+                      --retry-delay 3 \
+                      --max-time 10 \
+                      http://127.0.0.1:3000/ \
+                      -o /dev/null
+
+                    echo "Frontend smoke test passed!"
                 '''
             }
         }
@@ -80,10 +88,18 @@ pipeline {
     post {
         success {
             echo 'EV-MOD deployment successful!'
+            echo "Docker Image: ${IMAGE_NAME}:${IMAGE_TAG}"
+            echo 'Application: http://localhost:3000'
         }
 
         failure {
-            echo 'Pipeline failed!'
+            echo 'Pipeline failed! Check the logs.'
+
+            sh '''
+                docker ps -a
+                docker logs --tail 50 ev-mod-frontend || true
+            '''
         }
     }
 }
+
